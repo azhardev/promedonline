@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PROMED RX – Digital Prescription</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --primary: #003f7d;
+      --accent: #c62828;
+      --border: #d0d0d0;
+      --bg-light: #f7f7f7;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #eceff1;
+      font-family: var(--font);
+      color: #222;
+    }
+
+    .rx-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 20px 20px 30px;
+    }
+
+    .rx-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .rx-logo {
+      min-width: 160px;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .rx-title {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .rx-office-box {
+      min-width: 220px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 12px;
+      background: #fafafa;
+    }
+
+    h2.section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .rx-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      body {
+        padding: 10px;
+      }
+
+      .rx-wrapper {
+        padding: 16px;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    .field-group label {
+      font-weight: 600;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      background: #fafafa;
+    }
+
+    .radio-row,
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .rx-category {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--bg-light);
+      font-size: 12px;
+    }
+
+    .rx-category-title {
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .rx-options {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rx-options label {
+      font-weight: 400;
+    }
+
+    .note-bar {
+      margin-top: 6px;
+      background: #ffebee;
+      color: #b71c1c;
+      padding: 4px 6px;
+      font-size: 11px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .footer-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .signature-box {
+      border: 1px dashed var(--border);
+      border-radius: 4px;
+      padding: 6px;
+      height: 70px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .disclaimer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .fax-bar {
+      margin-top: 16px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12px;
+      text-align: center;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rx-wrapper">
+  <form action="#" method="post">
+    <!-- HEADER -->
+    <header class="rx-header">
+      <div class="rx-logo">
+        PROMED
+      </div>
+      <div class="rx-title">
+        <strong>Detailed Prescription / RX &amp; Statement of Medical Necessity</strong><br>
+        For the products ordered by the prescribing physician.
+      </div>
+      <div class="rx-office-box">
+        <strong>For Office Use Only</strong><br>
+        Stan Doc# _______<br>
+        CND: ____________<br>
+        CNP: ____________
+      </div>
+    </header>
+
+    <!-- PATIENT INFO -->
+    <section>
+      <h2 class="section-title">Patient Information</h2>
+      <div class="grid grid-2">
+        <div class="field-group">
+          <label for="patient_name">Patient Name</label>
+          <input type="text" id="patient_name" name="patient_name">
+        </div>
+        <div class="field-group">
+          <label for="patient_phone">Patient Phone</label>
+          <input type="text" id="patient_phone" name="patient_phone">
+        </div>
+        <div class="field-group">
+          <label for="patient_dob">Patient DOB</label>
+          <input type="date" id="patient_dob" name="patient_dob">
+        </div>
+        <div class="field-group">
+          <label for="patient_id">Patient ID / MRN (optional)</label>
+          <input type="text" id="patient_id" name="patient_id">
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALIFICATIONS & LENGTH OF NEED -->
+    <section>
+      <h2 class="section-title">Qualifications & Length of Need</h2>
+
+      <div class="grid grid-2">
+        <div>
+          <div class="field-group">
+            <label>Diagnosis Codes (ICD / ICD-10)</label>
+            <div class="chips-row">
+              <span class="chip">Code 1</span>
+              <span class="chip">Code 2</span>
+              <span class="chip">Code 3</span>
+              <span class="chip">Code 4</span>
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: 6px;">
+            <div class="field-group">
+              <label for="dx1">Diagnosis Code 1</label>
+              <input type="text" id="dx1" name="diagnosis_code_1">
+            </div>
+            <div class="field-group">
+              <label for="dx2">Diagnosis Code 2</label>
+              <input type="text" id="dx2" name="diagnosis_code_2">
+            </div>
+            <div class="field-group">
+              <label for="dx3">Diagnosis Code 3</label>
+              <input type="text" id="dx3" name="diagnosis_code_3">
+            </div>
+            <div class="field-group">
+              <label for="dx4">Diagnosis Code 4</label>
+              <input type="text" id="dx4" name="diagnosis_code_4">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-group">
+            <label>Length of Need</label>
+            <div class="inline-row">
+              <span>Number of Months:</span>
+              <input type="number" min="1" max="99" name="length_months" style="max-width: 90px;">
+              <label style="display:flex;align-items:center;gap:4px;">
+                <input type="checkbox" name="length_lifetime" value="1">
+                99 (Lifetime)
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top:8px;">
+            <label>Body Specification</label>
+            <div class="radio-row">
+              <label><input type="radio" name="body_side" value="right"> Right Side</label>
+              <label><input type="radio" name="body_side" value="left"> Left Side</label>
+              <label><input type="radio" name="body_side" value="bilateral"> Bi-Lateral</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATEGORIES (EXAMPLE SETS) -->
+    <section>
+      <h2 class="section-title">Product Selection</h2>
+
+      <div class="grid grid-3">
+        <!-- Upper Extremity -->
+        <div class="rx-category">
+          <div class="rx-category-title">Upper Extremity</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="back_brace_lso"> Back Brace LSO (L0630)</label>
+            <label><input type="checkbox" name="products[]" value="back_brace_l0648"> Back Brace LSO (L0648)</label>
+            <label><input type="checkbox" name="products[]" value="post_op_shoe"> Post-Operative Shoe</label>
+            <label><input type="checkbox" name="products[]" value="wrist_brace"> Wrist Brace</label>
+            <label><input type="checkbox" name="products[]" value="aircast_walker"> Aircast Walker (L4360)</label>
+          </div>
+          <div class="note-bar">Patient must be ambulatory</div>
+        </div>
+
+        <!-- Mobility -->
+        <div class="rx-category">
+          <div class="rx-category-title">Mobility</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="ultra_light_wheelchair"> Ultra-lightweight Wheelchair</label>
+            <label><input type="checkbox" name="products[]" value="scooter"> Scooter</label>
+            <label><input type="checkbox" name="products[]" value="motorized_wheelchair"> Motorized Wheelchair</label>
+            <label><input type="checkbox" name="products[]" value="transport_chair"> Transport Chair</label>
+          </div>
+          <div class="note-bar">Patient is non-ambulatory or at risk of falling</div>
+        </div>
+
+        <!-- Continuous Glucose Monitor -->
+        <div class="rx-category">
+          <div class="rx-category-title">Continuous Glucose Monitor</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="e2103_receiver"> E2103 Receiver with CGM</label>
+            <label><input type="checkbox" name="products[]" value="reader"> Reader / Reader + Sensors</label>
+            <label><input type="checkbox" name="products[]" value="a4239_supplies"> A4239 CGM Supplies</label>
+            <label><input type="checkbox" name="products[]" value="unit30_days"> Unit 30 Days Sensors</label>
+          </div>
+          <div class="note-bar">Patient is diagnosed and requires CGM monitoring</div>
+        </div>
+
+        <!-- Incontinence Supplies -->
+        <div class="rx-category">
+          <div class="rx-category-title">Incontinence Supplies</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="diapers"> Diapers</label>
+            <label><input type="checkbox" name="products[]" value="pull_ups"> Pull Ups</label>
+            <label><input type="checkbox" name="products[]" value="underpads"> Underpads</label>
+            <label><input type="checkbox" name="products[]" value="wipes"> Wipes</label>
+            <label><input type="checkbox" name="products[]" value="gloves"> Gloves</label>
+          </div>
+          <div class="note-bar">Patient must have urinary incontinence</div>
+        </div>
+
+        <!-- Catheter -->
+        <div class="rx-category">
+          <div class="rx-category-title">Catheter Supplies</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="foley_catheter"> Foley Catheter</label>
+            <label><input type="checkbox" name="products[]" value="straight_catheter"> Straight Catheter</label>
+            <label><input type="checkbox" name="products[]" value="urinary_drainage_bag"> Urinary Drainage Bag</label>
+            <label><input type="checkbox" name="products[]" value="leg_bag"> Leg Bag</label>
+          </div>
+        </div>
+
+        <!-- Hospital Beds -->
+        <div class="rx-category">
+          <div class="rx-category-title">Hospital Beds & Support Surfaces</div>
+          <div class="rx-options">
+            <label><input type="checkbox" name="products[]" value="full_electric_bed"> Full Electric Hospital Bed</label>
+            <label><input type="checkbox" name="products[]" value="low_air_loss"> Low Pressure Air Loss Mattress</label>
+            <label><input type="checkbox" name="products[]" value="foam_mattress"> Foam Mattress</label>
+            <label><input type="checkbox" name="products[]" value="gel_mattress"> Gel Mattress</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section>
+      <h2 class="section-title">Additional Notes / Medical Necessity</h2>
+      <div class="field-group">
+        <label for="notes">Clinical justification / comments</label>
+        <textarea id="notes" name="notes" placeholder="Describe why these items are medically necessary for the patient’s condition."></textarea>
+      </div>
+    </section>
+
+    <!-- PHYSICIAN INFO & SIGNATURE -->
+    <section>
+      <h2 class="section-title">Physician Information</h2>
+      <div class="grid grid-2">
+        <div class="field-group">
+          <label for="physician_name">Physician Name</label>
+          <input type="text" id="physician_name" name="physician_name">
+        </div>
+        <div class="field-group">
+          <label for="physician_phone">Phone</label>
+          <input type="text" id="physician_phone" name="physician_phone">
+        </div>
+        <div class="field-group">
+          <label for="physician_npi">LIC / NPI</label>
+          <input type="text" id="physician_npi" name="physician_npi">
+        </div>
+        <div class="field-group">
+          <label for="rep_name">Rep</label>
+          <input type="text" id="rep_name" name="rep_name">
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:12px;">
+        <div class="field-group">
+          <label>Physician Signature (digital pad will go here)</label>
+          <div class="signature-box">
+            Signature pad area
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="signed_date">Date</label>
+          <input type="date" id="signed_date" name="signed_date">
+          <p class="disclaimer">
+            I have reviewed my patient’s medical records and the items ordered above. I certify that these products are
+            medically necessary for this patient’s condition and that the information provided is true and correct.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer-actions">
+      <div>
+        <button type="submit" class="btn-primary">Save Prescription</button>
+        <button type="button" class="btn-secondary">Save as Draft</button>
+      </div>
+      <div style="font-size:12px;color:#555;">
+        PROMED • Sample digital form – layout only
+      </div>
+    </div>
+
+    <div class="fax-bar">
+      FAX PRESCRIPTION TO: (310) 836-9090 &nbsp; | &nbsp; PLEASE PROVIDE MEDICAL RECORDS WITH PRESCRIPTION
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

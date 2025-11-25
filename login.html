@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PROMED RX – Doctor Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --primary: #003f7d;
+      --border: #d0d0d0;
+      --bg: #eceff1;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffffff, var(--bg));
+      font-family: var(--font);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 26px 22px 24px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .helper {
+      font-size: 11px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 11px;
+      color: #777;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        margin: 0 12px;
+        padding: 20px 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+  <div class="login-header">
+    <div class="logo">PROMED</div>
+    <div class="subtitle">Doctor Portal – Secure Login</div>
+  </div>
+
+  <!-- Fake login just for demo; JS will redirect and store name -->
+  <form id="doctorLoginForm">
+    <div class="field">
+      <label for="doctor_name">Doctor Name</label>
+      <input type="text" id="doctor_name" name="doctor_name" placeholder="Dr. John Smith" required>
+      <div class="helper">This will appear on your prescription form.</div>
+    </div>
+
+    <div class="field">
+      <label for="doctor_email">Email</label>
+      <input type="email" id="doctor_email" name="doctor_email" placeholder="doctor@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="doctor_password">Password</label>
+      <input type="password" id="doctor_password" name="doctor_password" placeholder="••••••••" required>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">Login to Prescription Portal</button>
+      <div class="hint">Demo only – any credentials will proceed.</div>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Simple front-end “login”:
+  // store the doctor name and email, then redirect to the prescription page.
+  document.getElementById('doctorLoginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('doctor_name').value.trim();
+    const email = document.getElementById('doctor_email').value.trim();
+
+    if (name) {
+      localStorage.setItem('promed_doctor_name', name);
+    }
+    if (email) {
+      localStorage.setItem('promed_doctor_email', email);
+    }
+
+    // Redirect to your prescription form file
+    window.location.href = 'promed-prescription.html';  // adjust path if needed
+  });
+</script>
+
+</body>
+</html>
